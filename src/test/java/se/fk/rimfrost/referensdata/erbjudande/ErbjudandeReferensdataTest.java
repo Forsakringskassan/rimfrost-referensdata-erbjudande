@@ -34,32 +34,32 @@ public class ErbjudandeReferensdataTest
    })
    public void should_return_namn_on_success(String erbjudandeNamn) throws ReferensdataException
    {
-      String erbjudandeId = UUID.randomUUID().toString();
+      UUID erbjudandeId = UUID.randomUUID();
       Mockito.when(referensdataAdapter.getErbjudande(erbjudandeId)).thenReturn(createReferensdata(erbjudandeId, erbjudandeNamn));
-      assertEquals(erbjudandeNamn, erbjudandeReferensdata.getErbjudandeNamn(erbjudandeId));
+      assertEquals(erbjudandeNamn, erbjudandeReferensdata.getErbjudandeNamn(erbjudandeId.toString()));
    }
 
    @Test
    public void should_throw_on_referensdata_exception() throws ReferensdataException
    {
-      String erbjudandeId = UUID.randomUUID().toString();
+      UUID erbjudandeId = UUID.randomUUID();
       Mockito.when(referensdataAdapter.getErbjudande(erbjudandeId)).thenThrow(ReferensdataException.class);
       assertThrows(RuntimeException.class, () -> {
-         erbjudandeReferensdata.getErbjudandeNamn(erbjudandeId);
+         erbjudandeReferensdata.getErbjudandeNamn(erbjudandeId.toString());
       });
    }
 
    @Test
    public void should_throw_on_null_value_response() throws ReferensdataException
    {
-      String erbjudandeId = UUID.randomUUID().toString();
+      UUID erbjudandeId = UUID.randomUUID();
       Mockito.when(referensdataAdapter.getErbjudande(erbjudandeId)).thenReturn(null);
       assertThrows(RuntimeException.class, () -> {
-         erbjudandeReferensdata.getErbjudandeNamn(erbjudandeId);
+         erbjudandeReferensdata.getErbjudandeNamn(erbjudandeId.toString());
       });
    }
 
-   private Referensdata createReferensdata(String id, String namn)
+   private Referensdata createReferensdata(UUID id, String namn)
    {
       return ImmutableReferensdata.builder()
             .id(id)
