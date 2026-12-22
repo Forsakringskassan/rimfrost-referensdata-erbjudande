@@ -20,7 +20,7 @@ public class ErbjudandeReferensdata implements ErbjudandeReferensdataInterface
       {
          return referensdataAdapter.getErbjudande(UUID.fromString(id)).namn();
       }
-      catch (ReferensdataException e)
+      catch (ReferensdataException | IllegalArgumentException | NullPointerException e)
       {
          throw new RuntimeException(e);
       }

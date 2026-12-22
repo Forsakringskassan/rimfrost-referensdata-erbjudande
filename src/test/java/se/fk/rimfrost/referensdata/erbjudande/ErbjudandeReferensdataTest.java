@@ -3,6 +3,7 @@ package se.fk.rimfrost.referensdata.erbjudande;
 import io.quarkus.test.InjectMock;
 import io.quarkus.test.component.QuarkusComponentTest;
 import jakarta.inject.Inject;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -56,6 +57,24 @@ public class ErbjudandeReferensdataTest
       Mockito.when(referensdataAdapter.getErbjudande(erbjudandeId)).thenReturn(null);
       assertThrows(RuntimeException.class, () -> {
          erbjudandeReferensdata.getErbjudandeNamn(erbjudandeId.toString());
+      });
+   }
+
+   @Test
+   @DisplayName("should throw RuntimeException when id is not a valid UUID")
+   public void should_throw_on_invalid_uuid_id()
+   {
+      assertThrows(RuntimeException.class, () -> {
+         erbjudandeReferensdata.getErbjudandeNamn("not-a-uuid");
+      });
+   }
+
+   @Test
+   @DisplayName("should throw RuntimeException when id is null")
+   public void should_throw_on_null_id()
+   {
+      assertThrows(RuntimeException.class, () -> {
+         erbjudandeReferensdata.getErbjudandeNamn(null);
       });
    }
 
