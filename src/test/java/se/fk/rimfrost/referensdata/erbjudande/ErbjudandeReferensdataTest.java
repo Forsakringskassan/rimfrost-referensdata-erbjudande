@@ -3,7 +3,6 @@ package se.fk.rimfrost.referensdata.erbjudande;
 import io.quarkus.test.InjectMock;
 import io.quarkus.test.component.QuarkusComponentTest;
 import jakarta.inject.Inject;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -35,50 +34,32 @@ public class ErbjudandeReferensdataTest
    })
    public void should_return_namn_on_success(String erbjudandeNamn) throws ReferensdataException
    {
-      UUID erbjudandeId = UUID.randomUUID();
+      String erbjudandeId = UUID.randomUUID().toString();
       Mockito.when(referensdataAdapter.getErbjudande(erbjudandeId)).thenReturn(createReferensdata(erbjudandeId, erbjudandeNamn));
-      assertEquals(erbjudandeNamn, erbjudandeReferensdata.getErbjudandeNamn(erbjudandeId.toString()));
+      assertEquals(erbjudandeNamn, erbjudandeReferensdata.getErbjudandeNamn(erbjudandeId));
    }
 
    @Test
    public void should_throw_on_referensdata_exception() throws ReferensdataException
    {
-      UUID erbjudandeId = UUID.randomUUID();
+      String erbjudandeId = UUID.randomUUID().toString();
       Mockito.when(referensdataAdapter.getErbjudande(erbjudandeId)).thenThrow(ReferensdataException.class);
       assertThrows(RuntimeException.class, () -> {
-         erbjudandeReferensdata.getErbjudandeNamn(erbjudandeId.toString());
+         erbjudandeReferensdata.getErbjudandeNamn(erbjudandeId);
       });
    }
 
    @Test
    public void should_throw_on_null_value_response() throws ReferensdataException
    {
-      UUID erbjudandeId = UUID.randomUUID();
+      String erbjudandeId = UUID.randomUUID().toString();
       Mockito.when(referensdataAdapter.getErbjudande(erbjudandeId)).thenReturn(null);
       assertThrows(RuntimeException.class, () -> {
-         erbjudandeReferensdata.getErbjudandeNamn(erbjudandeId.toString());
+         erbjudandeReferensdata.getErbjudandeNamn(erbjudandeId);
       });
    }
 
-   @Test
-   @DisplayName("should throw RuntimeException when id is not a valid UUID")
-   public void should_throw_on_invalid_uuid_id()
-   {
-      assertThrows(RuntimeException.class, () -> {
-         erbjudandeReferensdata.getErbjudandeNamn("not-a-uuid");
-      });
-   }
-
-   @Test
-   @DisplayName("should throw RuntimeException when id is null")
-   public void should_throw_on_null_id()
-   {
-      assertThrows(RuntimeException.class, () -> {
-         erbjudandeReferensdata.getErbjudandeNamn(null);
-      });
-   }
-
-   private Referensdata createReferensdata(UUID id, String namn)
+   private Referensdata createReferensdata(String id, String namn)
    {
       return ImmutableReferensdata.builder()
             .id(id)
