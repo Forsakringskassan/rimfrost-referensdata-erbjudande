@@ -2,6 +2,18 @@
 
 Changelog of rimfrost-referensdata-erbjudande.
 
+## 1.1.5 (2026-12-30)
+
+### Bug Fixes
+
+-  bump rimfrost-framework-referensdata-interface to 1.2.0 ([2d43a](https://github.com/Forsakringskassan/rimfrost-referensdata-erbjudande/commit/2d43a4dd9d88705) Ulf Slunga)  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 28e041c ([a199b](https://github.com/Forsakringskassan/rimfrost-referensdata-erbjudande/commit/a199b176cf8fa3e) renovate[bot])  
+- update forsakringskassan/.github digest to 1c8b290 ([2662e](https://github.com/Forsakringskassan/rimfrost-referensdata-erbjudande/commit/2662ede46f0aed0) renovate[bot])  
+## rimfrost-1_3 (2026-11-19)
+
 ## 1.1.4 (2026-11-19)
 
 ### Bug Fixes
